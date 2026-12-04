@@ -208,9 +208,9 @@ h2 span {
 .brand img {
   height: 64px;
   width: auto;
-  border-radius: 10px;
+  border-radius: 0;
   display: block;
-  box-shadow: 0 6px 20px -8px oklch(0 0 0 / 0.4);
+  box-shadow: none;
 }
 .is-solid .brand img {
   height: 56px;
@@ -893,7 +893,8 @@ h2 span {
 }
 .footer-logo {
   height: 72px;
-  border-radius: 10px;
+  width: auto;
+  border-radius: 0;
 }
 .footer-links {
   display: flex;
@@ -1166,27 +1167,25 @@ h2 {
 .brand {
   display: flex;
   align-items: center;
-  padding: 6px;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 12px 30px -14px oklch(0 0 0 / 0.5);
-  transition:
-    padding 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.3s ease;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: transform 0.3s ease;
 }
 .brand:hover {
   transform: translateY(-1px);
 }
 .brand img {
-  height: 66px;
-  border-radius: 12px;
+  height: 76px;
+  width: auto;
+  border-radius: 0;
   box-shadow: none;
   transition: height 0.3s ease;
 }
 .is-solid .brand {
-  padding: 3px;
-  box-shadow: 0 0 0 1px var(--border);
+  padding: 0;
+  box-shadow: none;
 }
 .is-solid .brand img {
   height: 56px;
@@ -1385,10 +1384,11 @@ h2 {
   color: oklch(1 0 0 / 0.7);
 }
 .footer-logo {
-  height: 72px;
-  padding: 4px;
-  background: #fff;
-  border-radius: 14px;
+  height: 84px;
+  width: auto;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
 }
 .footer-col {
   display: grid;

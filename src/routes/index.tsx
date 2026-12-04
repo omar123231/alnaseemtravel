@@ -28,12 +28,12 @@ import {
   type Language,
   type Destination,
 } from "@/lib/travel-content";
-import logo from "@/assets/alnaseem-logo.jpg.asset.json";
-import heroPhoto from "@/assets/santorini-oia-panorama.jpg.asset.json";
-import coast from "@/assets/alexandria-coast.jpg.asset.json";
-import cairo from "@/assets/cairo-historic-skyline.jpg.asset.json";
-import iran from "@/assets/iran.jpg.asset.json";
-import iraq from "@/assets/iraq.jpg.asset.json";
+const logo = { url: "/images/alnaseem-logo.png" };
+const heroPhoto = { url: "/images/santorini-oia-panorama.jpg" };
+const coast = { url: "/images/alexandria-coast.jpg" };
+const cairo = { url: "/images/cairo-historic-skyline.jpg" };
+const iran = { url: "/images/iran.jpg" };
+const iraq = { url: "/images/iraq.jpg" };
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -685,136 +685,6 @@ function Index() {
           </a>
         </div>
       </footer>
-                  </blockquote>
-                ))}
-              </div>
-            ) : (
-              <div className="review-empty">
-                <p>
-                  {t(
-                    "سننشر آراء مسافرينا قريبًا. شاركنا تجربتك بعد رحلتك معنا.",
-                    "Traveller reviews will be published soon. Share your experience after your trip.",
-                  )}
-                </p>
-                <WhatsApp variant="ink">{t("شارك تجربتك", "Share your experience")}</WhatsApp>
-              </div>
-            )}
-          </div>
-        </section>
-
-        <section className="social" aria-labelledby="social-title">
-          <div className="container social-inner" data-reveal>
-            <div>
-              <Eyebrow light>{t("تابعنا", "Follow us")}</Eyebrow>
-              <h2 id="social-title">
-                <span dir="ltr">@alnaseem_travel</span>
-              </h2>
-              <p>
-                {t("أحدث الرحلات والعروض على إنستغرام.", "Latest trips and offers on Instagram.")}
-              </p>
-            </div>
-            <Button variant="orbit" asChild>
-              <a href={contact.instagram} target="_blank" rel="noopener noreferrer">
-                <Instagram />
-                {t("تابعنا على إنستغرام", "Follow on Instagram")}
-              </a>
-            </Button>
-          </div>
-        </section>
-
-        <section className="contact section" id="contact">
-          <div className="container contact-grid">
-            <div>
-              <Eyebrow>{t("تواصل معنا", "Contact us")}</Eyebrow>
-              <h2>
-                {t("لنخطط ", "Let’s plan ")}
-                <span>{t("رحلتك القادمة", "your next trip")}</span>
-              </h2>
-              <p className="lead">
-                {t(
-                  "أرسل لنا وجهتك وتواريخ السفر، وسيتواصل معك فريقنا بالتفاصيل.",
-                  "Send us your destination and travel dates, and our team will reply with details.",
-                )}
-              </p>
-            </div>
-            <div className="contact-lines" data-reveal style={delay(120)}>
-              <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
-                <WhatsAppIcon />
-                <span>
-                  <small>{t("واتساب", "WhatsApp")}</small>
-                  <strong dir="ltr">{contact.whatsappDisplay}</strong>
-                </span>
-              </a>
-              <a href={contact.phone}>
-                <Phone />
-                <span>
-                  <small>{t("الهاتف", "Phone")}</small>
-                  <strong dir="ltr">{contact.phoneDisplay}</strong>
-                </span>
-              </a>
-              <a href={contact.instagram} target="_blank" rel="noopener noreferrer">
-                <Instagram />
-                <span>
-                  <small>{t("إنستغرام", "Instagram")}</small>
-                  <strong dir="ltr">@alnaseem_travel</strong>
-                </span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section className="faq section tinted" id="faq">
-          <div className="container faq-grid">
-            <div>
-              <Eyebrow>{t("الأسئلة الشائعة", "FAQ")}</Eyebrow>
-              <h2>
-                {t("أسئلة ", "Common ")}
-                <span>{t("متكررة", "questions")}</span>
-              </h2>
-            </div>
-            <div className="faq-list" data-reveal style={delay(120)}>
-              {faqs.map((f, i) => (
-                <div key={i} className={openFaq === i ? "faq-item open" : "faq-item"}>
-                  <button
-                    type="button"
-                    aria-expanded={openFaq === i}
-                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  >
-                    {text(f.q, lang)}
-                    <Plus />
-                  </button>
-                  {openFaq === i && <p>{text(f.a, lang)}</p>}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="footer">
-        <div className="container footer-inner">
-          <img src={logo.url} alt="Al Naseem Travel & Tourism" className="footer-logo" loading="lazy" />
-          <nav className="footer-links" aria-label={t("روابط", "Links")}>
-            {navItems.slice(1).map(([id, arabic, english]) => (
-              <a key={id} href={`#${id}`}>
-                {ar ? arabic : english}
-              </a>
-            ))}
-            <a href="#faq">{t("الأسئلة الشائعة", "FAQ")}</a>
-          </nav>
-          <WhatsApp>{t("احجز عبر واتساب", "Book on WhatsApp")}</WhatsApp>
-        </div>
-        <div className="container footer-bottom">
-          <span>
-            {t(
-              "© 2026 النسيم للسفر والسياحة. جميع الحقوق محفوظة.",
-              "© 2026 Al Naseem Travel & Tourism. All rights reserved.",
-            )}
-          </span>
-          <span>{t("صور سانتوريني والقاهرة: Unsplash", "Santorini & Cairo photography: Unsplash")}</span>
-        </div>
-      </footer>
-
       <a
         className="wa-float"
         href={contact.whatsapp}
